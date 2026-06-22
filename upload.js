@@ -21,10 +21,13 @@ form.addEventListener("submit", async (e) => {
   const fd = new FormData();
   fd.append("file", file);
 
-  const extracted = await fetch("YOUR_BACKEND_URL/extract", {
+  const extracted = await fetch(
+  "https://recipe3-hvf5cpdrfuhrh8dx.centralus-01.azurewebsites.net/api/ReadFile?code=wtb2xpPBOPf_a6HLm-judNu1V47oOELmC4uWTrdG2PPrAzFuSR-zZQ==",
+  {
     method: "POST",
     body: fd
-  }).then(r => r.json());
+  }
+).then(r => r.json());
 
   // Save structured recipe to Firestore
   await addDoc(collection(db, "recipes"), {
