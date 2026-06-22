@@ -2,13 +2,14 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebas
 import { getFirestore } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
 import { getStorage } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js";
 
-export const firebaseConfig = {
-  apiKey: "YOUR_KEY",
-  authDomain: "YOUR_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_BUCKET",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyAcKtzBz3Papwi8QloH9FYJ-yk9hD1OKMg",
+  authDomain: "recipes2-b15ee.firebaseapp.com",
+  projectId: "recipes2-b15ee",
+  storageBucket: "recipes2-b15ee.firebasestorage.app",
+  messagingSenderId: "179099061205",
+  appId: "1:179099061205:web:1167ef49f11ff2ecd2cb5c",
+  measurementId: "G-1ZGPERTXWS"
 };
 
 export const app = initializeApp(firebaseConfig);
