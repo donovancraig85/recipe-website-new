@@ -17,25 +17,30 @@ form.addEventListener("submit", async (e) => {
   await uploadBytes(storageRef, file);
   const fileUrl = await getDownloadURL(storageRef);
 
-  // Send file to backend extractor
-  const fd = new FormData();
-  fd.append("file", file);
-
-    const AZURE_FUNCTION_URL =
-  "https://recipe-extractor-dac-abaqbhdweyfhcrfb.eastus-01.azurewebsites.net/api/ReadFile?code=8F53wU4Qly6zGZ0GxOk25OV9FzyviiaouF4F9YUVkgImAzFuCsyDoQ==";
+  // Send raw binary file to Azure Function
+  const AZURE_FUNCTION_URL =
+    "https://recipe-extractor-dac-abaqbhdweyfhcrfb.eastus-01.azurewebsites.net/api/ReadFile?code=8F53wU4Qly6zGZ0GxOk25OV9FzyviiaouF4F9YUVkgImAzFuCsyDoQ==";
 
   const response = await fetch(AZURE_FUNCTION_URL, {
     method: "POST",
-    body: fd
+    headers: {
+      "Content-Type": file.type
+    },
+    body: file // RAW BINARY — required for Node 22/24
   });
+
+  if (!response.ok) {
+    output.textContent = "Error: " + response.status;
+    return;
+  }
 
   const result = await response.json();
 
   // Save structured recipe to Firestore
   await addDoc(collection(db, "recipes"), {
     rawText: result.rawText,
-    ingredients: result.ingredients,
-    directions: result.directions,
+    ingredients: result.ingredients || [],
+    directions: result.directions || [],
     sourceFileUrl: fileUrl,
     createdAt: new Date().toISOString()
   });
