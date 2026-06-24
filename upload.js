@@ -21,8 +21,8 @@ form.addEventListener("submit", async (e) => {
   const fd = new FormData();
   fd.append("file", file);
 
-  const extracted = await fetch(
-  "recipe-extractor-dac-abaqbhdweyfhcrfb.eastus-01.azurewebsites.net/api/ReadFile?code=8F53wU4Qly6zGZ0GxOk25OV9FzyviiaouF4F9YUVkgImAzFuCsyDoQ==",
+ const AZURE_FUNCTION_URL =
+  "https://recipe-extractor-dac.azurewebsites.net/api/ReadFile?code=8F53wU4Qly6zGZ0GxOk25OV9FzyviiaouF4F9YUVkgImAzFuCsyDoQ==";
   {
     method: "POST",
     body: fd
