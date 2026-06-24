@@ -22,7 +22,7 @@ form.addEventListener("submit", async (e) => {
   fd.append("file", file);
 
   const extracted = await fetch(
-  "https://recipe3-hvf5cpdrfuhrh8dx.centralus-01.azurewebsites.net/api/ReadFile?code=wtb2xpPBOPf_a6HLm-judNu1V47oOELmC4uWTrdG2PPrAzFuSR-zZQ==",
+  "recipe-extractor-dac-abaqbhdweyfhcrfb.eastus-01.azurewebsites.net/api/ReadFile?code=8F53wU4Qly6zGZ0GxOk25OV9FzyviiaouF4F9YUVkgImAzFuCsyDoQ==",
   {
     method: "POST",
     body: fd
@@ -31,7 +31,7 @@ form.addEventListener("submit", async (e) => {
 
   // Save structured recipe to Firestore
   await addDoc(collection(db, "recipes"), {
-    ...extracted,
+    rawText: extracted.rawText,
     sourceFileUrl: fileUrl,
     createdAt: new Date().toISOString()
   });
